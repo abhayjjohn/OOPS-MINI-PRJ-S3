@@ -1,0 +1,157 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Luxe Stay</title>
+
+    <!-- Bootstrap CSS -->
+<link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="luxury-page">
+
+<nav class="navbar navbar-expand-lg luxe-navbar">
+    <div class="container">
+        <a class="navbar-brand luxe-logo" href="/rooms.html">LUXE STAY</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                <li class="nav-item">
+                    <a class="nav-link" href="/rooms.html">Explore Rooms</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/customer.html">My Account</a>
+                </li>
+                <li class="nav-item">
+                    <button class="btn btn-outline-gold btn-sm" id="logoutButton">
+                        Logout
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5">
+    <section class="account-heading mb-4">
+        <p class="eyebrow">YOUR LUXE STAY ACCOUNT</p>
+        <h1>Welcome, <span id="welcomeName">Guest</span></h1>
+        <p class="text-muted">
+            Manage your personal information and keep your account up to date.
+        </p>
+    </section>
+
+    <div id="message" class="alert d-none" role="alert"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="account-card profile-summary">
+                <div class="profile-avatar" id="profileInitials">G</div>
+
+                <h3 id="summaryName">Loading...</h3>
+                <p id="summaryEmail" class="text-muted"></p>
+
+                <hr>
+
+                <div class="account-detail">
+                    <span>Member since</span>
+                    <strong id="memberSince">Loading...</strong>
+                </div>
+
+                <div class="account-detail">
+                    <span>Account status</span>
+                    <strong class="text-success">Active</strong>
+                </div>
+
+                <a href="/rooms.html" class="btn btn-gold w-100 mt-4">
+                    Explore Rooms
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="account-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <p class="eyebrow mb-1">PERSONAL INFORMATION</p>
+                        <h3 class="mb-0">My Details</h3>
+                    </div>
+                    <span class="account-icon">✦</span>
+                </div>
+
+                <form id="profileForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="name"
+                                   minlength="2" maxlength="60" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" disabled>
+                            <small class="text-muted">Your registered email address.</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone"
+                                   maxlength="20" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Account Created</label>
+                            <input type="text" class="form-control" id="createdAt" disabled>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <button type="submit" class="btn btn-gold" id="saveButton">
+                            Save Changes
+                        </button>
+                        <button type="reset" class="btn btn-outline-secondary">
+                            Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="account-card mt-4">
+                <p class="eyebrow mb-1">YOUR STAYS</p>
+                <h3>Ready for your next stay?</h3>
+                <p class="text-muted">
+                    Discover comfortable rooms, thoughtful facilities and
+                    a relaxing hotel experience.
+                </p>
+                <a href="/rooms.html" class="text-gold-link">
+                    Browse our rooms →
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="luxe-footer">
+    <div class="container text-center">
+        <p class="mb-0">© 2026 Luxe Stay. Your comfort, our priority.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/customer.js"></script>
+</body>
+</html>

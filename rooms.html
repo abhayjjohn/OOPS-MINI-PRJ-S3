@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rooms & Reservations | Luxe Stay</title>
+
+    <!-- Bootstrap CSS -->
+<link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<nav class="navbar navbar-expand-lg luxe-navbar">
+    <div class="container">
+        <a class="navbar-brand luxe-logo" href="/rooms.html">LUXE STAY</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/rooms.html">Rooms</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#reservations">My Reservations</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/customer.html">My Account</a>
+                </li>
+                <li class="nav-item">
+                    <button class="btn btn-outline-gold btn-sm" id="logoutButton">
+                        Logout
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="rooms-hero">
+    <div class="container">
+        <p class="eyebrow">DISCOVER YOUR NEXT STAY</p>
+        <h1>Find a room that feels like yours.</h1>
+        <p>
+            Thoughtfully designed spaces, relaxing comfort and
+            a stay worth remembering.
+        </p>
+        <a href="#roomSection" class="btn btn-gold mt-3">
+            Explore Rooms
+        </a>
+    </div>
+</header>
+
+<main class="container py-5">
+
+    <div id="message" class="alert d-none" role="alert"></div>
+
+    <section id="roomSection">
+        <div class="section-heading mb-4">
+            <div>
+                <p class="eyebrow">OUR ACCOMMODATION</p>
+                <h2>Explore Our Rooms</h2>
+                <p class="text-muted">
+                    Choose the space that suits your stay.
+                </p>
+            </div>
+        </div>
+
+        <div class="room-filter-panel mb-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-lg-5">
+                    <label for="searchRoom" class="form-label">Search rooms</label>
+                    <input type="search" id="searchRoom" class="form-control"
+                           placeholder="Search by room type or description">
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <label for="typeFilter" class="form-label">Room type</label>
+                    <select id="typeFilter" class="form-select">
+                        <option value="">All room types</option>
+                        <option value="Single">Single</option>
+                        <option value="Double">Double</option>
+                        <option value="Deluxe">Deluxe</option>
+                        <option value="Suite">Suite</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <label for="priceFilter" class="form-label">
+                        Maximum price
+                    </label>
+                    <select id="priceFilter" class="form-select">
+                        <option value="">Any price</option>
+                        <option value="2000">₹2,000</option>
+                        <option value="4000">₹4,000</option>
+                        <option value="6000">₹6,000</option>
+                        <option value="10000">₹10,000</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2">
+                    <button class="btn btn-outline-gold w-100" id="clearFilters">
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Room Availability Search -->
+<div class="availability-search mb-4">
+    <div>
+        <p class="eyebrow mb-1">PLAN YOUR STAY</p>
+        <h4>Check Room Availability</h4>
+        <p class="text-muted mb-0">
+            Select your dates to see which rooms are available.
+        </p>
+    </div>
+
+    <div class="availability-fields">
+        <div>
+            <label for="availabilityCheckIn" class="form-label">
+                Check-in
+            </label>
+            <input type="date" id="availabilityCheckIn"
+                   class="form-control">
+        </div>
+
+        <div>
+            <label for="availabilityCheckOut" class="form-label">
+                Check-out
+            </label>
+            <input type="date" id="availabilityCheckOut"
+                   class="form-control">
+        </div>
+
+        <button type="button" class="btn btn-gold"
+                id="checkAvailability">
+            Check Availability
+        </button>
+
+        <button type="button" class="btn btn-outline-secondary"
+                id="resetAvailability">
+            Reset
+        </button>
+    </div>
+
+    <div id="availabilityMessage" class="mt-3 small text-muted">
+        Select your check-in and check-out dates to check room availability.
+    </div>
+</div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <p class="text-muted mb-0" id="roomCount">Loading rooms...</p>
+            <select id="sortRooms" class="form-select sort-select">
+                <option value="default">Sort: Recommended</option>
+                <option value="low">Price: Low to high</option>
+                <option value="high">Price: High to low</option>
+            </select>
+        </div>
+
+        <div class="row g-4" id="roomsList">
+            <div class="col-12 text-center py-5">
+                Loading rooms...
+            </div>
+        </div>
+
+        <div id="noRooms" class="empty-state d-none">
+            <h4>No rooms found</h4>
+            <p>Try changing your search or filters.</p>
+        </div>
+    </section>
+
+    <section id="reservations" class="mt-5 pt-5">
+        <div class="section-heading mb-4">
+            <div>
+                <p class="eyebrow">YOUR BOOKINGS</p>
+                <h2>My Reservations</h2>
+                <p class="text-muted">
+                    Review your upcoming stays and booking history.
+                </p>
+            </div>
+        </div>
+
+        <div id="bookingsList">
+            <p class="text-muted">Loading your reservations...</p>
+        </div>
+    </section>
+
+</main>
+
+<!-- Booking Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1"
+     aria-labelledby="bookingModalTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content booking-modal">
+
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow mb-1">RESERVE YOUR STAY</p>
+                    <h5 class="modal-title" id="bookingModalTitle">
+                        Complete Your Booking
+                    </h5>
+                </div>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="selected-room-summary mb-4">
+                    <h5 id="modalRoomName">Room</h5>
+                    <p class="text-muted mb-0" id="modalRoomPrice"></p>
+                </div>
+
+                <form id="bookingForm">
+                    <input type="hidden" id="roomId">
+
+                    <div class="mb-3">
+                        <label for="checkIn" class="form-label">Check-in</label>
+                        <input type="date" class="form-control"
+                               id="checkIn" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="checkOut" class="form-label">Check-out</label>
+                        <input type="date" class="form-control"
+                               id="checkOut" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="guests" class="form-label">Number of guests</label>
+                        <input type="number" class="form-control"
+                               id="guests" min="1" value="1" required>
+                        <small class="text-muted" id="capacityText"></small>
+                    </div>
+
+                    <div class="booking-estimate">
+                        <span>Estimated total</span>
+                        <strong id="estimatedTotal">₹0</strong>
+                        <small id="nightCount">Select your dates</small>
+                    </div>
+
+                    <div id="bookingMessage" class="alert d-none mt-3"></div>
+
+                    <button type="submit" class="btn btn-gold w-100 mt-3"
+                            id="confirmBooking">
+                        Confirm Reservation
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer class="luxe-footer">
+    <div class="container text-center">
+        <p class="mb-0">© 2026 Luxe Stay. Your comfort, our priority.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/booking.js"></script>
+
+</body>
+</html>
