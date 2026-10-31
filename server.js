@@ -6,6 +6,8 @@ const express = require("express");
 const session = require("express-session");
 const helmet = require("helmet");
 
+const MongoStore = require("connect-mongo");
+
 const connectDB = require("./db/db");
 
 const authRoutes = require("./routes/auth");
@@ -64,10 +66,17 @@ app.use(
         secret: process.env.SESSION_SECRET,
         resave: false,
         saveUninitialized: false,
+
+        store: MongoStore.create({
+            mongoUrl: process.env.MONGO_URI,
+            collectionName: "sessions",
+            ttl: 14 * 24 * 60 * 60
+        }),
+
         cookie: {
             httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
+            secure: true,
+            sameSite: "lax",
             maxAge: 14 * 24 * 60 * 60 * 1000
         }
     })
