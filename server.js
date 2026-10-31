@@ -5,7 +5,7 @@ const path = require("path");
 const express = require("express");
 const session = require("express-session");
 const helmet = require("helmet");
-const MongoStore = require("connect-mongo");
+const MongoStore = require("connect-mongo").default;
 
 const connectDB = require("./db/db");
 
@@ -84,11 +84,11 @@ app.use(
         resave: false,
         saveUninitialized: false,
 
-        store: MongoStore.create({
-            mongoUrl: process.env.MONGO_URI,
-            collectionName: "sessions",
-            ttl: 14 * 24 * 60 * 60
-        }),
+       store: MongoStore.create({
+    mongoUrl: process.env.MONGO_URI,
+    collectionName: "sessions",
+    ttl: 14 * 24 * 60 * 60
+}),
 
         cookie: {
             httpOnly: true,
