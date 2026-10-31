@@ -81,44 +81,58 @@ router.post("/register", async (req, res, next) => {
 });
 
 // LOGIN
-router.post("/login", async (req, res, next) => {
+router.post("/login", async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        if (!email || !password) {
-            return res.status(400).json({
-                message: "Email and password are required."
-            });
-        }
+        const normalizedEmail = email.trim().toLowerCase();
 
         const user = await User.findOne({
-            email: email.trim().toLowerCase()
+            email: normalizedEmail
         }).select("+password");
 
-        if (!user || !(await bcrypt.compare(password, user.password))) {
+        if (!user) {
             return res.status(401).json({
                 message: "Invalid email or password."
             });
         }
 
-        req.session.regenerate((error) => {
-            if (error) return next(error);
+        const isMatch = await bcrypt.compare(
+            password,
+            user.password
+        );
 
-            req.session.userId = user._id.toString();
+        if (!isMatch) {
+            return res.status(401).json({
+                message: "Invalid email or password."
+            });
+        }
+
+        req.session.regenerate((err) => {
+            if (err) {
+                return res.status(500).json({
+                    message: "Could not create session."
+                });
+            }
+
+            req.session.userId = user._id;
 
             res.json({
-                message: "Login successful!",
+                message: "Login successful.",
                 user: {
                     id: user._id,
                     name: user.name,
-                    email: user.email,
-                    phone: user.phone
+                    email: user.email
                 }
             });
         });
 
     } catch (error) {
-        next(error);
+        console.error("Login error:", error);
+
+        res.status(500).json({
+            message: "Login failed."
+        });
     }
 });
 
