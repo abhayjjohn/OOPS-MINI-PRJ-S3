@@ -5,7 +5,6 @@ const path = require("path");
 const express = require("express");
 const session = require("express-session");
 const helmet = require("helmet");
-
 const MongoStore = require("connect-mongo");
 
 const connectDB = require("./db/db");
@@ -21,12 +20,15 @@ const PORT = process.env.PORT || 3000;
 const isProduction = process.env.NODE_ENV === "production";
 
 if (!process.env.MONGO_URI) {
-    throw new Error("MONGO_URI is missing in .env");
+    throw new Error("MONGO_URI is missing.");
 }
 
-if (isProduction) {
-    app.set("trust proxy", 1);
+if (!process.env.SESSION_SECRET) {
+    throw new Error("SESSION_SECRET is missing.");
 }
+
+// Vercel proxy configuration
+app.set("trust proxy", 1);
 
 // Security headers
 app.use(helmet({
@@ -54,10 +56,25 @@ app.use(helmet({
 }));
 
 app.use(express.json({ limit: "20kb" }));
+
 app.use(express.urlencoded({
     extended: false,
     limit: "20kb"
 }));
+
+// Serve frontend files locally.
+// Vercel serves files from the public folder separately.
+app.use(express.static(path.join(__dirname, "public")));
+
+// Connect to MongoDB before handling requests
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        next(error);
+    }
+});
 
 // MongoDB-backed sessions
 app.use(
@@ -75,14 +92,14 @@ app.use(
 
         cookie: {
             httpOnly: true,
-            secure: true,
+            secure: isProduction,
             sameSite: "lax",
             maxAge: 14 * 24 * 60 * 60 * 1000
         }
     })
 );
 
-// Basic same-origin protection for data-changing requests
+// Basic same-origin protection
 app.use((req, res, next) => {
     const methods = ["POST", "PUT", "PATCH", "DELETE"];
 
@@ -104,28 +121,6 @@ app.use((req, res, next) => {
     }
 
     next();
-});
-
-// Serve only frontend assets
-app.use("/css", express.static(path.join(__dirname, "css")));
-app.use("/js", express.static(path.join(__dirname, "js")));
-app.use("/images", express.static(path.join(__dirname, "images")));
-
-// HTML pages
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "login.html"));
-});
-
-app.get("/login.html", (req, res) => {
-    res.sendFile(path.join(__dirname, "login.html"));
-});
-
-app.get("/customer.html", (req, res) => {
-    res.sendFile(path.join(__dirname, "customer.html"));
-});
-
-app.get("/rooms.html", (req, res) => {
-    res.sendFile(path.join(__dirname, "rooms.html"));
 });
 
 // API routes
@@ -158,7 +153,7 @@ app.use("/api", (req, res) => {
 
 // Error handler
 app.use((error, req, res, next) => {
-    console.error(error);
+    console.error("Application error:", error);
 
     if (res.headersSent) {
         return next(error);
@@ -180,16 +175,21 @@ app.use((error, req, res, next) => {
     });
 });
 
-// Start server after database connection
-connectDB()
-    .then(() => {
-        app.listen(PORT, () => {
-            console.log(
-                `Luxe Stay running at http://localhost:${PORT}`
-            );
+// Local development only
+if (require.main === module) {
+    connectDB()
+        .then(() => {
+            app.listen(PORT, () => {
+                console.log(
+                    `Luxe Stay running at http://localhost:${PORT}`
+                );
+            });
+        })
+        .catch((error) => {
+            console.error("Server startup failed:", error.message);
+            process.exitCode = 1;
         });
-    })
-    .catch((error) => {
-        console.error("Server startup failed:", error.message);
-        process.exit(1);
-    });
+}
+
+// Export for Vercel
+module.exports = app;
